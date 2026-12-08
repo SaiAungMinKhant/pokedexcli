@@ -15,6 +15,7 @@ type cliCommand struct {
 
 type config struct {
 	commands map[string]cliCommand
+	pokeRes  *PokeResponse
 }
 
 func cleanInput(text string) []string {
@@ -40,9 +41,10 @@ func startRepl(cfg *config) {
 		}
 
 		input := slice[0]
-		cmd, ok := commands[input]
+		cmd, ok := cfg.commands[input]
 		if !ok {
 			fmt.Println("Unknown command")
+			continue
 		}
 		if err := cmd.callback(cfg); err != nil {
 			fmt.Println(err)
